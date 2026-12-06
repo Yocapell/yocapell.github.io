@@ -4,7 +4,7 @@ import { PROFILE, UI, ZONES } from './content.js';
 //  i18n + interface (fonctionne même sans 3D)
 // ═════════════════════════════════════════════════════════════
 const $ = (s) => document.querySelector(s);
-let lang = localStorage.getItem('yc-lang') || ((navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+let lang = localStorage.getItem('yc-lang') || 'en';
 const L = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v[lang] ?? v.fr ?? v.en : v ?? '');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
