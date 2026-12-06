@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Yossi Capelluto · Software Engineer</title>
+  <meta name="description" content="Yossi Capelluto, Software Engineer / Architecte logiciel : architecture, intégration, DevOps et IA multi-agents. Portfolio interactif en 3D." />
+  <meta property="og:title" content="Yossi Capelluto · Software Engineer" />
+  <meta property="og:description" content="Explorez mon profil dans une Factory 3D interactive." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23070a10'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='%235eead4' font-family='monospace' font-weight='700'>YC</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <div id="scene" aria-hidden="true"></div>
+
+  <!-- HUD -->
+  <header id="hud" class="hidden">
+    <div class="badge">
+      <strong data-i="name"></strong>
+      <span data-i="role"></span>
+      <div class="progress" title="">
+        <div class="bar"><i id="progress-bar"></i></div>
+        <small id="progress-text"></small>
+        <small id="crate-text" hidden></small>
+        <small id="bin-text" hidden></small>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="lang-btn" aria-label="Langue / Language">EN</button>
+      <button class="btn" id="cv-btn" data-i="cvMode"></button>
+    </div>
+  </header>
+
+  <nav id="nav" class="hidden" aria-label="Zones"></nav>
+  <p id="hint" class="hidden" data-i="hint"></p>
+  <button id="open-hint" class="hidden"></button>
+  <button id="trick-btn" class="hidden" data-i="trickBtn"></button>
+  <button id="shoot-btn" class="hidden" data-i="shootBtn"></button>
+  <button id="grab-btn" class="hidden" data-i="grabBtn"></button>
+  <div id="trick-pop" aria-hidden="true"></div>
+  <div id="toast" role="status"></div>
+
+  <!-- Panneau de zone -->
+  <aside id="panel" aria-live="polite">
+    <button class="close" id="panel-close" aria-label="Fermer">✕</button>
+    <div id="panel-body"></div>
+  </aside>
+
+  <!-- Intro -->
+  <section id="intro">
+    <div class="intro-card">
+      <p class="eyebrow" data-i="boot"></p>
+      <h1 data-i="name"></h1>
+      <p class="role" data-i="role"></p>
+      <p class="tagline" data-i="tagline"></p>
+      <div class="intro-actions">
+        <button class="btn big" id="start-btn" disabled data-i="loading"></button>
+        <button class="btn ghost big" id="intro-cv-btn" data-i="cvMode"></button>
+      </div>
+      <div class="controls">
+        <h2 data-i="controlsTitle"></h2>
+        <ul id="controls-list"></ul>
+      </div>
+      <button class="btn ghost small" id="intro-lang-btn">EN</button>
+    </div>
+  </section>
+
+  <!-- Version CV classique -->
+  <section id="cv" aria-hidden="true">
+    <div class="cv-toolbar">
+      <button class="btn" id="cv-back" data-i="backToIsland"></button>
+      <button class="btn ghost" id="cv-print" data-i="print"></button>
+      <button class="btn ghost" id="cv-lang">EN</button>
+    </div>
+    <article id="cv-body"></article>
+  </section>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
